@@ -1,0 +1,28 @@
+
+# install virtualenv
+python -m pip install virtualenv
+
+# Create virtual environment
+python -m virtualenv venv
+
+# Activate virtual environment
+.\venv\Scripts\Activate.ps1
+
+# Install Django
+python -m pip install django
+
+#Create Django project
+python -m django startproject project .
+
+# Run migrations
+python manage.py migrate
+
+# Start the server
+python manage.py runserver
+
+# Step 1: Create the app
+python manage.py startapp base
+
+# Check the folder structure
+dir
+

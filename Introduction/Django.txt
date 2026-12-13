@@ -1,0 +1,32 @@
+
+
+# Django - MVT architecture (Model, Views, Templates)
+
+# Project Development Phase:
+Database Design -> Model Creation -> View Creation -> Template Creation -> URL Mapping -> Testing and Debugging -> Deployment
+Implementation of Django MVT architecture involves the following steps: Testing and Debugging -> Deployment
+
+# Database Design (ORM - Object Relational Mapping):
+#  = Identify the entities and their relationships.
+
+# todolist
+#  = Create a list of tasks to be completed.
+
+   Title(writing, movie,...)    (char)
+   Description                  (char)
+   is_completed (True/False)    (boolean)
+
+# ........................................................................
+# create app
+python manage.py startapp app_name
+
+# migration file
+   python manage.py makemigrations
+
+# Implement change to Database
+python manage.py migrate   
+
+# ..........................................................................
+
+# Run Django server
+python manage.py runserver
