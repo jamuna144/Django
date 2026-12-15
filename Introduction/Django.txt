@@ -30,3 +30,9 @@ python manage.py migrate
 
 # Run Django server
 python manage.py runserver
+
+# Show all the data of a Model/table with values
+Model.name.objects.all().values
+
+# Create data in a model/table
+Model_name.objects.create(field1='value1', field2=value2')

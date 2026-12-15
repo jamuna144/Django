@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Task Page{% endblock title %}
+
+{% block body %}
+
+<div class="container mt-4">
+    <h1>List of Tasks</h1>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <th>{{ forloop.counter }}</th>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.time }}</td>
+                <td>
+                    {% if task.is_completed %}
+                        Completed
+                    {% else %}
+                        Pending
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="5">No tasks found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock body %}

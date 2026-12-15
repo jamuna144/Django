@@ -9,5 +9,6 @@ class Todolist(models.Model):
     is_completed = models.BooleanField(default=False)      # is_completed – Indicates whether the task is completed or not.,  BooleanField – Stores True or False values., default=False – Sets the default value to False (not completed).
     time =  models.CharField(max_length=100, default='')  # time – Stores the time associated with the task., CharField – Stores short text or characters., max_length=100 – Allows a maximum of 100 characters., default='' – Sets the default value to an empty string.
     
+
     def __str__(self):
         return self.title
