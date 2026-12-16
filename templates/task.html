@@ -34,14 +34,16 @@
                         Pending
                     {% endif %}
                 </td>
-                <td>
+               <td>
     <a href="/task/{{ task.id }}/mark/" class="btn btn-success">
+
         Mark
     </a>
-
-    {% comment %} <a href="{% url 'update' task.pk %}" class="btn btn-primary">
+</td>
+<td>
+    <a href="{% url 'update' task.pk %}" class="btn btn-primary">
         Edit
-    </a> {% endcomment %}
+    </a>
 </td>
             </tr>
 
@@ -49,7 +51,7 @@
 
             {% empty %}
             <tr>
-                <td colspan="5">No tasks found.</td>
+                <td colspan="6">No tasks found.</td>
             </tr>
             {% endfor %}
         </tbody>

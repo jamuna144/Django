@@ -90,6 +90,36 @@ def update(request, pk):
 
     return render(request, 'update.html', {'task': task})
 
+def edit(request, pk):
+    task = Todolist.objects.get(pk=pk)
+    if request.method == 'POST':
+        return HttpResponse("This is Edit.")
+        task.title = request.POST.get('title')
+        task.description = request.POST.get('description')
+        task.save()
+        return redirect('/task/')
+    
+
+        # task.save()
+        # return redirect('/task/')
+    context = {
+        'task': task
+    }
+    return render(request, 'edit.html', {'task': task}, context)
+
+    # if request.method == 'POST':
+    #     task.title = request.POST.get('title')
+    #     task.description = request.POST.get('description')
+    #     task.time = request.POST.get('time')
+    #     task.is_completed = request.POST.get('status') == 'completed'
+
+    #     task.save()
+    #     return redirect('/task/')
+
+    # return render(request, 'edit.html', {'task': task})
+
+
+
 
 # User Registration
 def register(request):
@@ -116,3 +146,4 @@ def register(request):
         return redirect('register')
 
     return render(request, 'register.html')
+
