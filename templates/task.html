@@ -16,6 +16,7 @@
                 <th>Description</th>
                 <th>Time</th>
                 <th>Status</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -33,7 +34,18 @@
                         Pending
                     {% endif %}
                 </td>
+                <td>
+    <a href="/task/{{ task.id }}/mark/" class="btn btn-success">
+        Mark
+    </a>
+
+    {% comment %} <a href="{% url 'update' task.pk %}" class="btn btn-primary">
+        Edit
+    </a> {% endcomment %}
+</td>
             </tr>
+
+            
 
             {% empty %}
             <tr>
