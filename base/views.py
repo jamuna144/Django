@@ -90,6 +90,12 @@ def update(request, pk):
 
     return render(request, 'update.html', {'task': task})
 
+# Delete a task
+def delete(request, pk):
+    task = Todolist.objects.get(pk=pk)
+    task.delete()
+    return redirect('/task/')
+
 def edit(request, pk):
     task = Todolist.objects.get(pk=pk)
     if request.method == 'POST':
@@ -118,7 +124,7 @@ def edit(request, pk):
 
     # return render(request, 'edit.html', {'task': task})
 
-    
+ 
 
 
 

@@ -17,6 +17,7 @@
                 <th>Time</th>
                 <th>Status</th>
                 <th>Actions</th>
+                
             </tr>
         </thead>
 
@@ -44,6 +45,11 @@
     <a href="{% url 'update' task.pk %}" class="btn btn-primary">
         Edit
     </a>
+</td>
+<td>
+<a href="{% url 'delete' task.pk %}" class="btn btn-danger">
+    Delete
+</a>
 </td>
             </tr>
 
